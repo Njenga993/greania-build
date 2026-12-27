@@ -1,103 +1,63 @@
-// src/data/projects.js
-import { FaBuilding, FaHome, FaSeedling, FaTree, FaChurch, FaBolt, FaWarehouse, FaWater } from 'react-icons/fa';
+import { FaBolt, FaSolarPanel, FaTint, FaWarehouse } from 'react-icons/fa';
+import turkana from '../assets/photos/turkana.webp';
+import kakuma from '../assets/photos/kakuma.webp';
+import makueni from '../assets/photos/makueni.webp';
+import gotOsimbo from '../assets/photos/got-osimbo.webp';
+import church from '../assets/photos/church.webp';
 
-// Note: Update these image paths to your actual public assets folder
-import turkanaImg from "/turkana.jpeg";
-import kakumaImg from "/kakuma.jpeg";
-import makueniImg from "/makueni.jpeg";
-import westernImg from "/western.jpeg";
-import churchImg from "/church.jpeg";
-import solarImg from "/eco-friendly-solar-panels-in-sunlit-landscape-321030.jpg";
-import tankImg from "/stacked-shipping-containers-in-a-freight-yard-332307.jpg";
-import waterImg from "/efficient-water-pump-in-action-356516.jpg";
-
+// Projects with a real site photo. Add a photo to src/assets/photos,
+// import it above, and move a project up from otherProjects.
 export const projectsData = [
   {
-    id: 1,
-    slug: "mud-houses-initiative",
-    title: "Mud Houses Initiative",
-    category: "Community",
-    image: turkanaImg,
-    imageAlt: "Sustainable mud houses constructed in Turkana County",
-    description: "Construction of 10 sustainable mud houses for local families in Turkana County, using locally sourced materials and traditional building techniques.",
-    features: ["Eco-friendly materials", "10 family homes", "Water harvesting systems"],
-    icon: <FaHome />
+    slug: 'got-osimbo-seed-bank',
+    title: 'Got Osimbo Community Seed Bank',
+    type: 'Seed bank',
+    image: gotOsimbo,
+    alt: 'Earth-plastered seed bank with a blue door and its name formed in raised letters on the wall',
+    description: 'A community seed bank with earth-plastered walls and a deep roof overhang. The name is worked into the wall itself.',
+    features: [],
   },
   {
-    id: 2,
-    slug: "seedbank-project",
-    title: "Seedbank Project",
-    category: "Agricultural",
-    image: kakumaImg,
-    imageAlt: "Community seedbank facility in Turkana County",
-    description: "Establishment of a community seedbank to preserve indigenous seeds and support food security in Turkana County.",
-    features: ["Climate-controlled storage", "Training facility", "Local seed varieties"],
-    icon: <FaSeedling />
+    slug: 'mud-houses-initiative',
+    title: 'Mud houses initiative',
+    type: 'Turkana County',
+    image: turkana,
+    alt: 'Smooth earth-plastered building with a low roof among trees',
+    description: 'Ten mud houses for local families, built from local materials with traditional techniques.',
+    features: ['10 family homes', 'Local materials', 'Water harvesting'],
   },
   {
-    id: 3,
-    slug: "natural-structures",
-    title: "Natural Structures",
-    category: "Eco-Construction",
-    image: makueniImg,
-    imageAlt: "Community spaces built with natural materials in Makueni",
-    description: "Building of community spaces using natural materials and sustainable techniques in Makueni County.",
-    features: ["Bamboo construction", "Natural ventilation", "Rainwater collection"],
-    icon: <FaTree />
+    slug: 'seedbank-project',
+    title: 'Turkana seed bank',
+    type: 'Turkana County',
+    image: kakuma,
+    alt: 'Earth-walled building with a covered porch, green shutters and water cans outside',
+    description: 'A community seed bank that preserves indigenous seed and supports food security.',
+    features: ['Climate-controlled storage', 'Training space', 'Local seed varieties'],
   },
   {
-    id: 4,
-    slug: "eco-center",
-    title: "Eco-Center",
-    category: "Community",
-    image: westernImg,
-    imageAlt: "Sustainable community center in Embu",
-    description: "Development of a community center in Embu using natural building methods and renewable energy.",
-    features: ["Solar power", "Natural materials", "Community workshops"],
-    icon: <FaBuilding />
+    slug: 'natural-structures',
+    title: 'Community building',
+    type: 'Makueni County',
+    image: makueni,
+    alt: 'Red earth-block walls under a new timber roof while builders work on site',
+    description: 'Community spaces built with natural materials, photographed with the walls up and the roof going on.',
+    features: ['Natural materials', 'Natural ventilation', 'Rainwater collection'],
   },
   {
-    id: 5,
-    slug: "local-church-interior",
-    title: "Local Church Interior Design",
-    category: "Interior",
-    image: churchImg,
-    imageAlt: "Interior of a renovated local church with custom woodwork",
-    description: "Interior renovation and design of a local church, creating a welcoming space for worship and community gatherings.",
-    features: ["Custom woodwork", "Improved acoustics", "Accessible design"],
-    icon: <FaChurch />
+    slug: 'local-church-interior',
+    title: 'Church interior',
+    type: 'Interior renovation',
+    image: church,
+    alt: 'Church stage with red carpeted steps, timber wall panels and strip lighting',
+    description: 'Interior renovation and design for a local church.',
+    features: ['Custom woodwork', 'Improved acoustics', 'Accessible design'],
   },
-  {
-    id: 6,
-    slug: "rural-electrification",
-    title: "Rural Electrification Project",
-    category: "Infrastructure",
-    image: solarImg,
-    imageAlt: "Solar panel installation for rural electrification",
-    description: "Installation of electricity systems in rural communities, connecting homes and facilities to reliable power sources.",
-    features: ["Solar installations", "Wiring for 50 homes", "Community training"],
-    icon: <FaBolt />
-  },
-  {
-    id: 7,
-    slug: "community-storage-facility",
-    title: "Community Storage Facility",
-    category: "Agricultural",
-    image: tankImg,
-    imageAlt: "Modern agricultural storage facility with climate control",
-    description: "Construction of a modern storage facility for agricultural produce to reduce post-harvest losses.",
-    features: ["Climate control", "Pest management", "Loading bays"],
-    icon: <FaWarehouse />
-  },
-  {
-    id: 8,
-    slug: "water-harvesting-systems",
-    title: "Water Harvesting Systems",
-    category: "Infrastructure",
-    image: waterImg,
-    imageAlt: "Rainwater harvesting and storage system installation",
-    description: "Installation of water harvesting and storage systems for communities facing water scarcity.",
-    features: ["Rainwater collection", "Filtration systems", "Storage tanks"],
-    icon: <FaWater />
-  }
+];
+
+export const otherProjects = [
+  { Icon: FaSolarPanel, title: 'Eco-center, Embu', description: 'A community center built with natural methods and powered by solar.' },
+  { Icon: FaBolt, title: 'Rural electrification', description: 'Solar installations and wiring for 50 homes, with training for the community.' },
+  { Icon: FaWarehouse, title: 'Community storage facility', description: 'A produce store with climate control, pest management and loading bays.' },
+  { Icon: FaTint, title: 'Water harvesting systems', description: 'Rainwater collection, filtration and storage tanks for communities short of water.' },
 ];
