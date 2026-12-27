@@ -1,78 +1,115 @@
-// src/data/services.jsx
-import { 
-  FaHome, 
-  FaSeedling, 
-  FaTree, 
-  FaChurch, 
-  FaBolt, 
-  FaWater, 
-  FaWarehouse, 
-  FaHammer,
-  FaTools
-} from 'react-icons/fa';
+import { FaBolt, FaGraduationCap, FaRoad, FaTint, FaWarehouse } from 'react-icons/fa';
+import turkana from '../assets/photos/turkana.webp';
+import kakuma from '../assets/photos/kakuma.webp';
+import makueni from '../assets/photos/makueni.webp';
+import stoneHouse from '../assets/photos/stone-house.webp';
+import church from '../assets/photos/church.webp';
 
-export const servicesData = [
+// A service shows its photo, or its icon when there is no real photo yet.
+// The slug is the link target: /services#mud-house-construction
+export const serviceGroups = [
   {
-    slug: "mud-house-construction",
-    icon: <FaHome size={40} />,
-    title: "Mud House Construction",
-    description: "Sustainable and affordable housing solutions using locally sourced materials and traditional building techniques.",
-    highlights: ["Eco-friendly materials", "Thermal efficiency", "Cultural preservation"]
+    title: 'Buildings',
+    services: [
+      {
+        slug: 'mud-house-construction',
+        image: turkana,
+        title: 'Mud house construction',
+        description: 'Affordable homes built with local soil and traditional techniques. Thick earth walls stay cool in the day and warm at night.',
+        highlights: ['Local materials', 'Comfortable indoor temperature', 'Traditional methods'],
+      },
+      {
+        slug: 'seedbank-development',
+        image: kakuma,
+        title: 'Seed bank development',
+        description: 'Storage buildings that keep indigenous seed cool, dry and safe from pests, with room to train farmers.',
+        highlights: ['Climate control', 'Pest management', 'Training space'],
+      },
+      {
+        slug: 'natural-building',
+        image: makueni,
+        title: 'Natural building',
+        description: 'Community spaces built with bamboo, earth and locally sourced timber.',
+        highlights: ['Bamboo construction', 'Earth building', 'Natural ventilation'],
+      },
+      {
+        slug: 'stone-houses',
+        image: stoneHouse,
+        title: 'Stone houses',
+        description: 'Family homes in cut stone block, finished with plaster, paint, steel windows and lighting.',
+        highlights: ['Stone block walls', 'Steel windows', 'Full finishing'],
+      },
+    ],
   },
   {
-    slug: "seedbank-development",
-    icon: <FaSeedling size={40} />,
-    title: "Seedbank Development",
-    description: "Specialized construction of climate-controlled storage facilities to preserve indigenous seeds and support food security.",
-    highlights: ["Climate control systems", "Pest management", "Training facilities"]
+    title: 'Community infrastructure',
+    layout: 'four',
+    services: [
+      {
+        slug: 'community-storage',
+        Icon: FaWarehouse,
+        title: 'Community storage',
+        description: 'Stores for farm produce, built to cut post-harvest losses.',
+        highlights: ['Climate control', 'Loading bays', 'Security features'],
+      },
+      {
+        slug: 'water-harvesting-systems',
+        Icon: FaTint,
+        title: 'Water harvesting systems',
+        description: 'Rainwater collection and storage for homes and communities where water is scarce.',
+        highlights: ['Rainwater collection', 'Filtration', 'Storage tanks'],
+      },
+      {
+        slug: 'rural-electrification',
+        Icon: FaBolt,
+        title: 'Rural electrification',
+        description: 'Electrical systems for homes and facilities in remote areas.',
+        highlights: ['Solar installations', 'Grid connections', 'Community training'],
+      },
+      {
+        slug: 'small-scale-infrastructure',
+        Icon: FaRoad,
+        title: 'Small-scale infrastructure',
+        description: 'Footbridges, pathways and public spaces that connect communities.',
+        highlights: ['Footbridges', 'Community centers', 'Public spaces'],
+      },
+    ],
   },
   {
-    slug: "natural-building",
-    icon: <FaTree size={40} />,
-    title: "Natural Building",
-    description: "Construction using sustainable materials like bamboo, earth, and locally sourced timber for community spaces.",
-    highlights: ["Bamboo construction", "Earth building", "Natural ventilation"]
+    title: 'Renovation and training',
+    layout: 'pair',
+    services: [
+      {
+        slug: 'sacred-space-renovation',
+        image: church,
+        title: 'Sacred space renovation',
+        description: 'Renovation and interior design for churches and other places of worship.',
+        highlights: ['Acoustics', 'Accessible design', 'Custom woodwork'],
+      },
+      {
+        slug: 'skills-training',
+        Icon: FaGraduationCap,
+        title: 'Skills training',
+        description: 'Hands-on construction training that leaves practical building skills in the community.',
+        highlights: ['Apprenticeships', 'Tool provision', 'Certification'],
+      },
+    ],
   },
-  {
-    slug: "sacred-space-renovation",
-    icon: <FaChurch size={40} />,
-    title: "Sacred Space Renovation",
-    description: "Respectful renovation and interior design for places of worship, creating welcoming spaces for communities.",
-    highlights: ["Acoustic optimization", "Accessibility features", "Cultural sensitivity"]
-  },
-  {
-    slug: "rural-electrification",
-    icon: <FaBolt size={40} />,
-    title: "Rural Electrification",
-    description: "Installation of electrical systems in remote areas, connecting homes and facilities to reliable power sources.",
-    highlights: ["Solar installations", "Grid connections", "Community training"]
-  },
-  {
-    slug: "water-harvesting-systems",
-    icon: <FaWater size={40} />,
-    title: "Water Harvesting Systems",
-    description: "Design and installation of rainwater collection and storage systems for communities facing water scarcity.",
-    highlights: ["Rainwater collection", "Filtration systems", "Storage solutions"]
-  },
-  {
-    slug: "community-storage",
-    icon: <FaWarehouse size={40} />,
-    title: "Community Storage",
-    description: "Construction of storage facilities for agricultural produce to reduce post-harvest losses and support local economies.",
-    highlights: ["Climate control", "Loading bays", "Security features"]
-  },
-  {
-    slug: "small-scale-infrastructure",
-    icon: <FaHammer size={40} />,
-    title: "Small-Scale Infrastructure",
-    description: "Essential community infrastructure like bridges, pathways, and public spaces that connect and serve local populations.",
-    highlights: ["Footbridges", "Community centers", "Public spaces"]
-  },
-  {
-    slug: "skills-training",
-    icon: <FaTools size={40} />,
-    title: "Skills Training",
-    description: "Hands-on construction training programs that empower community members with practical building skills.",
-    highlights: ["Apprenticeship programs", "Tool provision", "Certification"]
-  }
+];
+
+export const servicesData = serviceGroups.flatMap((group) => group.services);
+
+export const processSteps = [
+  { title: 'Free consultation', text: 'We visit the site and talk through what you need, your budget and your goals.' },
+  { title: 'Planning and design', text: 'You get a design, a quote and a timeline to approve before work starts.' },
+  { title: 'Construction', text: 'Our team builds, supervises the site, and sends you photos and progress reports.' },
+  { title: 'Handover', text: 'We hand over the finished building and show you how to look after it.' },
+];
+
+export const faqs = [
+  { q: 'How long does a project take?', a: 'Renovations usually take 2 to 6 weeks, new homes 3 to 12 months, and commercial buildings 6 to 24 months. You get a timeline for your own project at the consultation.' },
+  { q: 'How do I get a quote?', a: 'Send the quote form, call or message us on WhatsApp. The first consultation is free.' },
+  { q: 'Can you work within my budget?', a: 'Tell us your budget at the start and we will plan the design and materials around it.' },
+  { q: 'Will I get updates during construction?', a: 'Yes. We send regular photos and progress reports until handover.' },
+  { q: 'Where do you work?', a: 'Our office is in Gilgil, Nakuru County. We build in Nakuru, Nairobi, Kiambu, Kajiado and Machakos, and take on projects across Kenya.' },
 ];
